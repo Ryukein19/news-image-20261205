@@ -455,131 +455,217 @@ def hero_scene(d, x, y, w, h, kind):
 def med_scene(d, x, y, w, h, kind):
     d.rectangle([x, y, x + w, y + h], fill=DARKBLUE)
     if kind == 4:
-        # grey jet over a dark sea at dusk, drone boat below
-        d.rectangle([x, y, x + w, y + h], fill=(58, 62, 78))
-        d.rectangle([x, y + 28, x + w, y + h], fill=(18, 34, 56))
-        d.polygon([(x + 60, y + 8), (x + 150, y + 16), (x + 60, y + 24)],
-                  fill=(170, 175, 185))
-        d.polygon([(x + 96, y + 4), (x + 116, y + 16), (x + 96, y + 20)],
-                  fill=(140, 145, 155))
-        d.polygon([(x + 96, y + 28), (x + 116, y + 16), (x + 96, y + 12)],
-                  fill=(140, 145, 155))
-        d.rounded_rectangle([x + 120, y + 30, x + 160, y + 38], radius=3,
-                            fill=(220, 220, 220))
-        d.rectangle([x + 132, y + 24, x + 138, y + 30], fill=(200, 200, 200))
+        # big grey jet, nose right, over a dark sea; white rescue boat below
+        # visible band: badge covers x>=82 at y<25, pill x>=101 at y>=25
+        d.rectangle([x, y, x + w, y + h], fill=(52, 58, 76))
+        d.rectangle([x, y + 27, x + w, y + h], fill=(16, 32, 54))
+        # tail fin
+        d.polygon([(x + 36, y + 13), (x + 44, y + 4), (x + 50, y + 13)],
+                  fill=(150, 155, 165))
+        # swept main wing, down-back from the fuselage
+        d.polygon([(x + 56, y + 14), (x + 70, y + 14), (x + 58, y + 25),
+                   (x + 50, y + 25)], fill=(160, 165, 175))
+        # fuselage, nose right (badge starts x+79: keep the nose clear)
+        d.polygon([(x + 34, y + 13), (x + 70, y + 12), (x + 77, y + 15),
+                   (x + 70, y + 18), (x + 34, y + 18)],
+                  fill=(195, 200, 210))
+        # cockpit window
+        d.polygon([(x + 64, y + 13), (x + 72, y + 14), (x + 68, y + 16),
+                   (x + 62, y + 16)], fill=(30, 40, 60))
+        # tailplane
+        d.polygon([(x + 36, y + 16), (x + 46, y + 16), (x + 40, y + 23),
+                   (x + 35, y + 23)], fill=(150, 155, 165))
+        # rescue boat, bottom-centre
+        d.polygon([(x + 52, y + 32), (x + 86, y + 32), (x + 82, y + 38),
+                   (x + 56, y + 38)], fill=(235, 235, 235))
+        d.rectangle([x + 64, y + 28, x + 74, y + 32], fill=(200, 60, 50))
+        d.line([x + 46, y + 35, x + 52, y + 35], fill=(200, 210, 220), width=1)
+        d.line([x + 86, y + 35, x + 92, y + 35], fill=(200, 210, 220), width=1)
     elif kind == 5:
-        # steep red falling chart over dark coins
+        # one LARGE gold coin + steep red falling line behind it
         d.rectangle([x, y, x + w, y + h], fill=(20, 22, 30))
-        for cx, cy, r in ((x + 22, y + 30, 9), (x + 52, y + 33, 9),
-                          (x + 82, y + 30, 9), (x + 150, y + 33, 9)):
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(216, 178, 90),
-                      outline=(150, 115, 50), width=1)
-        d.line([x + 8, y + 6, x + 60, y + 14, x + 110, y + 12, x + 150, y + 26,
-                x + 186, y + 38], fill=(220, 60, 45), width=3)
-        d.polygon([(x + 186, y + 38), (x + 176, y + 34), (x + 178, y + 42)],
+        # falling line; the coin is drawn over its middle
+        d.line([x + 34, y + 3, x + 96, y + 38], fill=(220, 60, 45), width=3)
+        d.polygon([(x + 96, y + 38), (x + 86, y + 34), (x + 90, y + 40)],
                   fill=(220, 60, 45))
+        # coin
+        d.ellipse([x + 46, y + 4, x + 78, y + 36], fill=(232, 178, 60),
+                  outline=(150, 110, 40), width=2)
+        d.ellipse([x + 50, y + 8, x + 74, y + 32], outline=(180, 135, 50),
+                  width=1)
+        bf = sans(20)
+        d.text((x + 62, y + 21), "B", font=bf, fill=(120, 80, 20),
+               anchor="mm", stroke_width=1, stroke_fill=(120, 80, 20))
     elif kind == 6:
-        # night Kyiv skyline, dam, missile trails
+        # night skyline, lit windows, one missile trail, dam at the bottom
         d.rectangle([x, y, x + w, y + h], fill=(14, 20, 40))
-        for sx, sy in ((x + 14, y + 6), (x + 90, y + 4), (x + 170, y + 8)):
+        for sx, sy in ((x + 38, y + 5), (x + 78, y + 4), (x + 94, y + 9)):
             d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=WHITE)
-        for bx, bw, bh in ((x + 8, 26, 16), (x + 40, 20, 24), (x + 66, 30, 12),
-                           (x + 130, 24, 20), (x + 160, 28, 14)):
-            d.rectangle([bx, y + 30 - bh, bx + bw, y + 30], fill=(40, 46, 66))
-            d.rectangle([bx + 4, y + 30 - bh + 4, bx + 8, y + 30 - bh + 8],
-                        fill=(255, 214, 90))
-        d.line([x + 20, y + 4, x + 60, y + 26], fill=(255, 200, 120), width=2)
-        d.line([x + 120, y + 2, x + 150, y + 24], fill=(255, 200, 120), width=2)
-        d.rectangle([x, y + 30, x + w, y + h], fill=(38, 70, 110))
-        d.rectangle([x + 60, y + 30, x + 130, y + 36], fill=(120, 125, 135))
-    elif kind == 7:
-        # two tankers at sea off a pale coast, thin smoke, small fire
-        d.rectangle([x, y, x + w, y + h], fill=(214, 208, 188))
-        d.rectangle([x, y + 24, x + w, y + h], fill=(44, 96, 130))
-        for tx, tl in ((x + 12, 76), (x + 104, 68)):
-            d.rectangle([tx, y + 16, tx + tl, y + 26], fill=(140, 40, 32))
-            d.rectangle([tx + tl - 12, y + 8, tx + tl - 4, y + 16],
-                        fill=(90, 90, 95))
-        d.ellipse([x + 96, y + 2, x + 112, y + 14], fill=(200, 200, 200))
-        d.ellipse([x + 104, y - 4, x + 120, y + 8], fill=(220, 220, 220))
-        d.polygon([(x + 116, y + 16), (x + 124, y + 8), (x + 132, y + 16)],
-                  fill=(255, 150, 50))
-    elif kind == 8:
-        # black space, cratered asteroid, small probe, blue planet
-        d.rectangle([x, y, x + w, y + h], fill=(4, 6, 14))
-        for sx, sy in ((x + 12, y + 6), (x + 180, y + 8), (x + 150, y + 22)):
-            d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=WHITE)
-        d.ellipse([x + 158, y + 4, x + 186, y + 32], fill=(70, 120, 180))
-        d.ellipse([x + 60, y + 12, x + 120, y + 40], fill=(150, 148, 140))
-        for cx, cy, r in ((x + 76, y + 22, 4), (x + 96, y + 30, 3),
-                          (x + 108, y + 20, 3)):
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(120, 118, 110))
-        d.rectangle([x + 84, y + 2, x + 96, y + 10], fill=(200, 200, 205))
-        d.line([x + 90, y + 10, x + 90, y + 14], fill=(200, 200, 205), width=2)
-    elif kind == 9:
-        # highway tunnel mouth at night, fire glow, smoke, truck
-        d.rectangle([x, y, x + w, y + h], fill=(22, 22, 28))
-        d.pieslice([x + 40, y - 6, x + 150, y + 46], 0, 360, fill=(60, 58, 60))
-        d.pieslice([x + 52, y + 2, x + 138, y + 46], 0, 360, fill=(255, 140, 40))
-        d.pieslice([x + 64, y + 12, x + 126, y + 46], 0, 360, fill=(255, 200, 80))
-        for sx, sy, r in ((x + 30, y + 4, 7), (x + 160, y + 2, 8),
-                          (x + 175, y + 10, 6)):
-            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(150, 150, 150))
-        d.rectangle([x + 96, y + 28, x + 132, y + 40], fill=(200, 60, 40))
-        d.rectangle([x + 96, y + 34, x + 132, y + 36], fill=(40, 40, 44))
-    elif kind == 10:
-        # dark server room, glowing screens, red warning triangle
-        d.rectangle([x, y, x + w, y + h], fill=(12, 16, 26))
-        for bx in (x + 12, x + 52, x + 92):
-            d.rectangle([bx, y + 8, bx + 30, y + 34], fill=(24, 34, 52))
-            d.rectangle([bx + 4, y + 12, bx + 26, y + 22], fill=(60, 180, 120))
-            d.line([bx + 4, y + 26, bx + 26, y + 26], fill=(90, 140, 200),
-                   width=1)
-            d.line([bx + 4, y + 30, bx + 20, y + 30], fill=(90, 140, 200),
-                   width=1)
-        d.polygon([(x + 158, y + 8), (x + 178, y + 34), (x + 138, y + 34)],
-                  fill=(200, 40, 30))
-        d.rectangle([x + 156, y + 18, x + 160, y + 28], fill=WHITE)
-        d.ellipse([x + 156, y + 30, x + 160, y + 34], fill=WHITE)
-    elif kind == 11:
-        # Doha forum stage, dusk skyline, podium, warm lights
-        d.rectangle([x, y, x + w, y + h], fill=(240, 150, 80))
-        d.rectangle([x, y + 18, x + w, y + h], fill=(52, 58, 86))
-        for bx, bw, bh in ((x + 10, 18, 18), (x + 34, 14, 26), (x + 54, 22, 14),
-                           (x + 140, 16, 24), (x + 162, 20, 16)):
-            d.rectangle([bx, y + 30 - bh, bx + bw, y + 30], fill=(30, 34, 54))
+        # missile trail with a bright head
+        d.line([x + 40, y + 3, x + 66, y + 22], fill=(255, 200, 120), width=2)
+        d.ellipse([x + 62, y + 18, x + 70, y + 26], fill=(255, 220, 140))
+        # smoke puff at the trail's top
+        d.ellipse([x + 72, y + 2, x + 80, y + 10], fill=(150, 150, 150))
+        # buildings with lit windows
+        for bx, bw, bh in ((x + 34, 18, 20), (x + 54, 16, 26),
+                           (x + 72, 22, 18)):
+            d.rectangle([bx, y + 30 - bh, bx + bw, y + 30], fill=(42, 48, 68))
             for wy in range(y + 32 - bh, y + 28, 6):
-                d.rectangle([bx + 3, wy, bx + bw - 3, wy + 2],
+                d.rectangle([bx + 4, wy, bx + 8, wy + 3], fill=(255, 214, 90))
+                d.rectangle([bx + 11, wy, bx + 15, wy + 3],
                             fill=(255, 214, 90))
-        d.polygon([(x + 88, y + 26), (x + 108, y + 26), (x + 104, y + 40),
-                   (x + 92, y + 40)], fill=(20, 22, 32))
-        d.rectangle([x + 82, y + 24, x + 114, y + 28], fill=(200, 170, 90))
+        # river + dam at the bottom
+        d.rectangle([x, y + 30, x + w, y + h], fill=(38, 70, 110))
+        d.rectangle([x + 40, y + 31, x + 92, y + 37], fill=(120, 125, 135))
+        for dx in (x + 52, x + 64, x + 76):
+            d.line([dx, y + 31, dx, y + 37], fill=(90, 95, 105), width=1)
+    elif kind == 7:
+        # one LARGE red tanker on blue sea, flame + smoke at the funnel
+        d.rectangle([x, y, x + w, y + h], fill=(196, 214, 226))
+        d.rectangle([x, y + 26, x + w, y + h], fill=(36, 92, 130))
+        # smoke above the funnel
+        for sx, sy, r in ((x + 82, y + 4, 4), (x + 90, y + 7, 3)):
+            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(180, 180, 180))
+        # flame at the funnel top
+        d.polygon([(x + 82, y + 13), (x + 87, y + 5), (x + 92, y + 13)],
+                  fill=(255, 150, 50))
+        d.polygon([(x + 85, y + 13), (x + 87, y + 9), (x + 89, y + 13)],
+                  fill=(255, 210, 90))
+        # funnel
+        d.rectangle([x + 80, y + 13, x + 94, y + 22], fill=(70, 70, 78))
+        # hull, bow right
+        d.polygon([(x + 36, y + 22), (x + 96, y + 22), (x + 90, y + 34),
+                   (x + 40, y + 34)], fill=(150, 42, 34))
+        d.rectangle([x + 36, y + 22, x + 96, y + 25], fill=(120, 32, 26))
+        # deck containers
+        d.rectangle([x + 44, y + 17, x + 60, y + 22], fill=(200, 170, 90))
+        d.rectangle([x + 62, y + 18, x + 76, y + 22], fill=(90, 120, 140))
+        # wake
+        d.line([x + 92, y + 36, x + 98, y + 36], fill=(200, 220, 235), width=1)
+    elif kind == 8:
+        # one LARGE cratered asteroid, small probe above, blue planet edge
+        d.rectangle([x, y, x + w, y + h], fill=(4, 6, 14))
+        for sx, sy in ((x + 38, y + 6), (x + 90, y + 5), (x + 100, y + 12)):
+            d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=WHITE)
+        # planet edge, bottom-right of the visible band
+        d.ellipse([x + 84, y + 30, x + 112, y + 58], fill=(70, 120, 180))
+        d.ellipse([x + 84, y + 30, x + 112, y + 58], outline=(140, 190, 240),
+                  width=1)
+        # probe, top-left of the rock
+        d.rectangle([x + 38, y + 4, x + 50, y + 11], fill=(200, 200, 205))
+        d.rectangle([x + 34, y + 6, x + 38, y + 9], fill=(90, 120, 170))
+        d.line([x + 44, y + 11, x + 48, y + 15], fill=(200, 200, 205), width=2)
+        # asteroid
+        d.ellipse([x + 46, y + 6, x + 80, y + 38], fill=(150, 148, 140))
+        for cx, cy, r in ((x + 56, y + 15, 4), (x + 68, y + 26, 4),
+                          (x + 70, y + 14, 3), (x + 58, y + 30, 3)):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(118, 116, 108))
+    elif kind == 9:
+        # dark tunnel mouth (arch) with bright flames inside, smoke above
+        d.rectangle([x, y, x + w, y + h], fill=(22, 22, 28))
+        # outer arch: semicircle top + straight sides
+        d.pieslice([x + 38, y + 2, x + 94, y + 40], 180, 360,
+                   fill=(62, 60, 62))
+        d.rectangle([x + 38, y + 21, x + 94, y + 40], fill=(62, 60, 62))
+        # inner opening, bright orange
+        d.pieslice([x + 46, y + 10, x + 86, y + 40], 180, 360,
+                   fill=(255, 140, 40))
+        d.rectangle([x + 46, y + 25, x + 86, y + 40], fill=(255, 140, 40))
+        # flame core
+        d.pieslice([x + 54, y + 18, x + 78, y + 40], 180, 360,
+                   fill=(255, 205, 80))
+        d.rectangle([x + 54, y + 29, x + 78, y + 40], fill=(255, 205, 80))
+        # flame tongues
+        d.polygon([(x + 58, y + 30), (x + 64, y + 16), (x + 70, y + 30)],
+                  fill=(255, 220, 120))
+        d.polygon([(x + 68, y + 32), (x + 73, y + 20), (x + 78, y + 32)],
+                  fill=(255, 190, 60))
+        # smoke above the arch
+        for sx, sy, r in ((x + 58, y + 3, 5), (x + 72, y + 2, 6),
+                          (x + 84, y + 5, 4)):
+            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(150, 150, 150))
+    elif kind == 10:
+        # one LARGE laptop, green code on screen, red warning triangle
+        d.rectangle([x, y, x + w, y + h], fill=(12, 16, 26))
+        # screen
+        d.rectangle([x + 38, y + 5, x + 90, y + 30], fill=(24, 34, 52))
+        d.rectangle([x + 41, y + 8, x + 87, y + 27], fill=(10, 26, 18))
+        # green code lines
+        for ly, lw in ((y + 11, 30), (y + 15, 40), (y + 19, 24),
+                       (y + 23, 36)):
+            d.line([x + 44, ly, x + 44 + lw, ly], fill=(60, 200, 120),
+                   width=2)
+        # base
+        d.polygon([(x + 34, y + 30), (x + 94, y + 30), (x + 98, y + 36),
+                   (x + 30, y + 36)], fill=(70, 76, 88))
+        # red warning triangle, overlapping the screen's lower right
+        d.polygon([(x + 76, y + 14), (x + 92, y + 32), (x + 60, y + 32)],
+                  fill=(200, 40, 30))
+        d.rectangle([x + 75, y + 21, x + 77, y + 27], fill=WHITE)
+        d.ellipse([x + 75, y + 29, x + 77, y + 31], fill=WHITE)
+    elif kind == 11:
+        # big magnifier over circuit lines
+        d.rectangle([x, y, x + w, y + h], fill=(18, 24, 44))
+        # faint circuit traces across the band
+        for ty in (y + 6, y + 34):
+            d.line([x + 34, ty, x + 96, ty], fill=(50, 70, 110), width=1)
+        d.line([x + 88, y + 6, x + 88, y + 34], fill=(50, 70, 110), width=1)
+        for cx, cy in ((x + 40, y + 6), (x + 88, y + 34), (x + 60, y + 34)):
+            d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(90, 140, 200))
+        # lens
+        d.ellipse([x + 44, y + 4, x + 74, y + 34], fill=(150, 200, 235),
+                  outline=(230, 200, 90), width=3)
+        # circuit inside the lens
+        d.line([x + 50, y + 12, x + 68, y + 12], fill=(20, 60, 120), width=2)
+        d.line([x + 50, y + 12, x + 50, y + 26], fill=(20, 60, 120), width=2)
+        d.line([x + 68, y + 12, x + 68, y + 26], fill=(20, 60, 120), width=2)
+        d.line([x + 50, y + 26, x + 68, y + 26], fill=(20, 60, 120), width=2)
+        for cx, cy in ((x + 50, y + 12), (x + 68, y + 12), (x + 59, y + 19)):
+            d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(20, 60, 120))
+        # handle, down-right
+        d.line([x + 72, y + 30, x + 92, y + 40], fill=(230, 200, 90), width=5)
     elif kind == 12:
-        # polling station: ballot box, three coloured marbles, hand
+        # ballot box + three large glossy marbles
         d.rectangle([x, y, x + w, y + h], fill=(232, 226, 210))
-        d.rectangle([x + 70, y + 14, x + 126, y + 38], fill=(120, 84, 52))
-        d.polygon([(x + 76, y + 14), (x + 120, y + 14), (x + 112, y + 6),
-                   (x + 84, y + 6)], fill=(90, 60, 36))
-        d.rectangle([x + 92, y + 8, x + 104, y + 12], fill=(30, 30, 30))
-        for mx, col in ((x + 30, (200, 50, 40)), (x + 52, (40, 90, 180)),
-                        (x + 150, (230, 190, 60))):
-            d.ellipse([mx - 8, y + 26, mx + 8, y + 42], fill=col,
-                      outline=WHITE, width=1)
-        d.ellipse([x + 168, y + 2, x + 186, y + 20], fill=(222, 184, 150))
+        # yellow marble above the box
+        d.ellipse([x + 56, y + 1, x + 70, y + 15], fill=(230, 190, 60),
+                  outline=WHITE, width=1)
+        d.ellipse([x + 59, y + 4, x + 62, y + 7], fill=WHITE)
+        # box lid + slot
+        d.polygon([(x + 46, y + 15), (x + 80, y + 15), (x + 76, y + 8),
+                   (x + 50, y + 8)], fill=(90, 60, 36))
+        d.rectangle([x + 58, y + 10, x + 68, y + 13], fill=(30, 30, 30))
+        # box body
+        d.rectangle([x + 46, y + 15, x + 80, y + 38], fill=(120, 84, 52))
+        d.rectangle([x + 46, y + 15, x + 80, y + 18], fill=(140, 100, 62))
+        # red + blue marbles flanking the box (pill starts x+98: keep clear)
+        d.ellipse([x + 30, y + 23, x + 44, y + 37], fill=(200, 50, 40),
+                  outline=WHITE, width=1)
+        d.ellipse([x + 33, y + 26, x + 36, y + 29], fill=WHITE)
+        d.ellipse([x + 82, y + 23, x + 96, y + 37], fill=(40, 90, 180),
+                  outline=WHITE, width=1)
+        d.ellipse([x + 85, y + 26, x + 88, y + 29], fill=WHITE)
     else:
-        # village houses at night, fire glow, smoke, dark hills
-        d.rectangle([x, y, x + w, y + h], fill=(16, 20, 38))
-        d.polygon([(x, y + h), (x, y + 26), (x + 70, y + 16), (x + 140, y + 26),
-                   (x + w, y + 18), (x + w, y + h)], fill=(28, 34, 52))
-        for hx, hw in ((x + 14, 34), (x + 56, 28), (x + 120, 36)):
-            d.rectangle([hx, y + 26, hx + hw, y + 40], fill=(52, 44, 38))
-            d.polygon([(hx - 3, y + 27), (hx + hw + 3, y + 27),
-                       (hx + hw / 2, y + 18)], fill=(38, 32, 28))
-            d.rectangle([hx + 6, y + 30, hx + 12, y + 36], fill=(255, 180, 80))
-        d.polygon([(x + 96, y + 26), (x + 106, y + 12), (x + 116, y + 26)],
-                  fill=(255, 140, 40))
-        for sx, sy, r in ((x + 100, y + 4, 6), (x + 112, y + 8, 5)):
-            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(140, 140, 140))
+        # village huts at dusk, lit doors, one small memorial flame
+        d.rectangle([x, y, x + w, y + h], fill=(24, 26, 48))
+        for sx, sy in ((x + 40, y + 5), (x + 90, y + 7)):
+            d.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=WHITE)
+        # ground
+        d.rectangle([x, y + 34, x + w, y + h], fill=(16, 18, 32))
+        # hut 1
+        d.rectangle([x + 36, y + 24, x + 62, y + 36], fill=(92, 74, 58))
+        d.polygon([(x + 33, y + 25), (x + 65, y + 25), (x + 49, y + 14)],
+                  fill=(52, 40, 32))
+        d.rectangle([x + 45, y + 28, x + 52, y + 36], fill=(255, 180, 80))
+        # hut 2
+        d.rectangle([x + 68, y + 26, x + 94, y + 36], fill=(82, 66, 52))
+        d.polygon([(x + 65, y + 27), (x + 97, y + 27), (x + 81, y + 17)],
+                  fill=(46, 36, 30))
+        d.rectangle([x + 77, y + 30, x + 84, y + 36], fill=(255, 180, 80))
+        # memorial candle between the huts, flame above it
+        d.polygon([(x + 62, y + 28), (x + 65, y + 22), (x + 68, y + 28)],
+                  fill=(255, 170, 60))
+        d.rectangle([x + 62, y + 28, x + 68, y + 36], fill=(235, 235, 230))
 
 
 def _scene_img(w, h, kind, hero=True):
@@ -680,12 +766,17 @@ def draw_mediums(d, img):
             for i, ln in enumerate(hlines):
                 d.text((x + 8, hy + i * lh + lh / 2), ln, font=hf, fill=INK,
                        anchor="lm")
-            # deck, fit to 2 lines (long decks shrink; never overflows)
+            # deck, fit to 2 lines; uniform 2px gap + leading, and it must
+            # end >=4px above the card bottom (y0+128) — shrink if needed
             _, dlines, dsize = fit_text(d, m["deck"], SANS, 11, cw - 16, 2,
                                         floor=8)
             df = sans(dsize)
             dlh = dsize + 1
-            dy = hy + len(hlines) * lh + 1
+            dy = hy + len(hlines) * lh + 2
+            while dsize > 8 and dy + len(dlines) * dlh > y0 + 128:
+                dsize -= 1
+                df = sans(dsize)
+                dlh = dsize + 1
             for i, ln in enumerate(dlines):
                 d.text((x + 8, dy + i * dlh + dlh / 2), ln, font=df,
                        fill=(64, 64, 60), anchor="lm")
