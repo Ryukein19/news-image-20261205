@@ -512,11 +512,11 @@ SCENES = {
 # heroes: badge, place, field, headline, deck, dateline, tag, why, scene, colour
 HEROES = [
     dict(badge="8 HOSTAGES DEAD", place="REKO DIQ, PAKISTAN", field="SOUTH ASIA",
-         headline="Siege ends at the world's biggest copper mine",
+         headline="Siege ends at the giant Reko Diq copper project",
          deck="Baloch gunmen seized Barrick's camp; 8 hostages killed, "
               "all 7 gunmen dead, 1,000+ evacuated.",
          date="Sat 5 Dec", src="CNN, Al Jazeera, Dainik Jagran", tag="CONFIRMED",
-         why="The world's biggest copper mine, shut by a siege - "
+         why="The giant Reko Diq copper project, shut by a siege - "
              "supply and security shock in one.",
          scene="siege", color=CRIMSON),
     dict(badge="WEAPON FROM ORBIT", place="WASHINGTON, USA", field="SPACE",
@@ -545,7 +545,7 @@ MEDIUMS = [
          src="WSJ, CNN", tag="CLAIM", scene="jet", color=BLUE),
     dict(badge="$40,833", place="MARKETS", field="CRYPTO",
          headline="Bitcoin crashes to $40,833",
-         deck="Lowest since Jan 2024; -65.7% off its peak.",
+         deck="Lowest since Jan 2024; -67.6% off its peak.",
          src="Finnhub, Reuters", tag="CONFIRMED", scene="bitcoin", color=GOLD2),
     dict(badge="12 KILLED", place="UKRAINE", field="EUROPE",
          headline="Ukraine: 12 killed, dam targeted",
@@ -565,7 +565,7 @@ MEDIUMS = [
          src="State media", tag="CONFIRMED", scene="tunnel", color=OLIVE),
     dict(badge="6 MONTHS", place="GREENBELT, USA", field="USA",
          headline="Bolton gets 6 months",
-         deck="Ex-adviser jailed + $2.25M fine over diary notes. Friday.",
+         deck="Sentenced to 6 months + $2.25M fine over diary notes. Friday.",
          src="WSJ, CNN", tag="CONFIRMED", scene="court", color=RUST),
     dict(badge="AI TOOL ARTEX", place="WASHINGTON, USA", field="TECH",
          headline="China hack used AI tool Artex",
@@ -592,7 +592,7 @@ MEDIUMS = [
 # ALSO: one line each, source on every line. (num, text, source)
 ALSO = [
     (16, "NVIDIA MISSES SEC FILING - 10-Q late; board probes Huang", "TechCrunch"),
-    (17, "SWIMMING: TWO WORLD RECORDS - Marchand 400m IM 3:52.23", "Reuters"),
+    (17, "SWIMMING: FOUR WORLD RECORDS - Marchand 400m IM 3:52.23", "Reuters"),
     (18, "HADJAR'S MAIDEN F1 POLE - 1:23.956 at Abu Dhabi", "Formula1.com"),
     (19, "EBOLA CROSSES 12,500 CASES - 12,515 cases, 6,166 deaths", "Africa CDC"),
     (20, "TRUMP PARDONS BILLIE HOLIDAY - 1947 drug conviction", "Le Monde"),
@@ -612,9 +612,9 @@ ALSO = [
     (34, "FRANCE DEPORTS ANDREAS MALM - climate academic", "Reported"),
     (35, "PRINCETON RESEARCHER FREED - from ICE detention", "SCMP"),
     (36, "US EXCHANGES GO 23-HOUR - Nasdaq among five", "Reported"),
-    (37, "AI MONEY: COGNITION $3B, QWEN4 - $78B; 1M tokens", "Reported"),
+    (37, "AI MONEY: COGNITION $3B AT $78B, QWEN4: 1M TOKENS", "Reported"),
     (38, "SOUTH SUDAN VOTER ROLLS CLOSE - 2,862,400 registered", "NEC"),
-    (39, "GAZA MENINGITIS WARNING - WHO: 4x bigger than expected", "WHO"),
+    (39, "GAZA MENINGITIS WARNING - WHO: 4x last year's count", "WHO"),
 ]
 
 # numbers strip: (figure, label, story-number superscript, colour)
@@ -628,6 +628,13 @@ STRIP = [
 ]
 
 # map pins: (lon, lat, label)
+# display offsets (dx, dy in px) so colliding pins fan out from their true
+# spot: each offset pin gets a leader line + a small dot at its true position.
+# Centres were checked pairwise: every pair is >=18px apart (r=8 circles).
+PIN_OFFSETS = {
+    1: (20, -14), 3: (-18, 14), 4: (6, 20), 5: (0, -14), 6: (-18, -14),
+    7: (14, 12), 10: (-28, -12), 11: (-14, -24), 13: (22, 10), 14: (0, 14),
+}
 PINS = [
     (62.0, 29.1, "1 Reko Diq"), (-97.8, 31.1, "2 Fort Hood"),
     (56.3, 25.1, "3 Fujairah"), (58.5, 23.6, "4 Oman coast"),
@@ -818,9 +825,16 @@ def medium_card(img, d, m, x, y, n):
         if len(hl) <= 2:
             break
     draw_lines(d, hl, x + 5, y + 61, f, m["color"], s + 3, max_lines=2)
-    # deck, 2 lines at 11px
-    dl = wrap(m["deck"], font("sans", 11, False), w - 10)
-    draw_lines(d, dl, x + 5, y + 95, font("sans", 11, False), INK, 12,
+    # deck, 2 lines; shrink only if the wording needs it (Bolton deck is
+    # 3 lines at 11px, which would truncate mid-phrase - at 9px it fits)
+    dfnt = font("sans", 11, False)
+    dl = wrap(m["deck"], dfnt, w - 10)
+    for s in (10, 9, 8):
+        if len(dl) <= 2:
+            break
+        dfnt = font("sans", s, False)
+        dl = wrap(m["deck"], dfnt, w - 10)
+    draw_lines(d, dl, x + 5, y + 95, dfnt, INK, 12,
                max_lines=2)
     # source + pill
     d.text((x + 5, y + 121), m["src"], font=font("sans", 9), fill=MUTED)
@@ -850,13 +864,23 @@ def map_and_also(img, d):
                     d.ellipse([gx - 1, gy - 1, gx + 1, gy + 1],
                               fill=(120, 140, 150))
                     break
+    # leader lines + true-position dots first, so no line crosses a number
+    for i, (lon, lat, _lbl) in enumerate(PINS, start=1):
+        dx, dy = PIN_OFFSETS.get(i, (0, 0))
+        if (dx, dy) != (0, 0):
+            px, py = proj(lon, lat)
+            d.line([(px, py), (px + dx, py + dy)], fill=RED, width=1)
+            d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=RED,
+                      outline=WHITE, width=1)
     for i, (lon, lat, _lbl) in enumerate(PINS, start=1):
         px, py = proj(lon, lat)
-        d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=RED, outline=WHITE,
+        dx, dy = PIN_OFFSETS.get(i, (0, 0))
+        cx, cy = px + dx, py + dy
+        d.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=RED, outline=WHITE,
                   width=2)
         f = font("sans", 8, True)
         t = str(i)
-        d.text((px - f.getlength(t) / 2, py - 5), t, font=f, fill=WHITE)
+        d.text((cx - f.getlength(t) / 2, cy - 5), t, font=f, fill=WHITE)
     lf = font("sans", 8)
     d.text((8, 842),
            "1 Reko Diq  ·  2 Fort Hood  ·  3 Fujairah  ·  4 Oman  ·  5 Beijing  "
@@ -918,7 +942,7 @@ def date_check(img, d):
         "principles; Gaza force 500; Kyiv mall strike; Havana leaflets; "
         "Waltz press secretary; US 4x100m relay WR; Klay Thompson; Hakimi; "
         "Gaia catalogue; UNESCO cuisine; Palmeiras 1-0 Estudiantes (Nov 29); "
-        "Pope Leo Lima (Nov 15); Hegseth $1.5T (Dec 6); Saudi response (Dec 6).",
+        "Pope Leo Lima (Nov 15).",
         "CARRIED OVER: Fujian, Bolton, RBI and Nigeria toll are Friday "
         "events kept for Saturday reporting; F-16 crash and satellite test "
         "are earlier events kept for Saturday's probe and remarks.",
