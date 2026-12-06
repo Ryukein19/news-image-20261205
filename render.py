@@ -529,7 +529,7 @@ HEROES = [
          scene="orbit", color=TEAL),
     dict(badge="FIRST IN 65 YEARS", place="FORT HOOD, TEXAS", field="USA",
          headline="Firing squad executes Fort Hood gunman",
-         deck="Nidal Hasan, 1:14 p.m. CT - first US military execution "
+         deck="Nidal Hasan, 1:14 PM CT - first US military execution "
               "since 1961, first firing squad since WWII.",
          date="Sat 5 Dec", src="WSJ, CNN, AP, Fox, USA Today", tag="CONFIRMED",
          why="Ends a 65-year pause in military executions - approved "
@@ -554,10 +554,10 @@ MEDIUMS = [
     dict(badge="3 TANKERS HIT", place="FUJAIRAH, UAE", field="MIDDLE EAST",
          headline="Tankers hit off Fujairah",
          deck="Three struck in 24 hours; a fourth logged Saturday.",
-         src="UKMTO via Reuters", tag="CONFIRMED", scene="tanker", color=BRICK),
+         src="UKMTO / Reuters", tag="CONFIRMED", scene="tanker", color=BRICK),
     dict(badge="3RD COUNTRY", place="BEIJING, CHINA", field="SPACE",
          headline="China samples an asteroid",
-         deck="Tianwen-2 touches an 18-m rock, lifts off with a sample.",
+         deck="Chinese probe touches an 18-m rock, lifts off with a sample.",
          src="SpaceNews", tag="CONFIRMED", scene="asteroid", color=SLATE),
     dict(badge="26 DEAD", place="FUJIAN, CHINA", field="EAST ASIA",
          headline="Fujian tunnel fire kills 26",
@@ -567,12 +567,12 @@ MEDIUMS = [
          headline="Bolton gets 6 months",
          deck="Sentenced to 6 months + $2.25M fine over diary notes. Friday.",
          src="WSJ, CNN", tag="CONFIRMED", scene="court", color=RUST),
-    dict(badge="AI TOOL ARTEX", place="WASHINGTON, USA", field="TECH",
+    dict(badge="AI-POWERED HACK", place="WASHINGTON, USA", field="TECH",
          headline="China hack used AI tool Artex",
          deck="US officials say China-linked hackers hit CIA, FBI, USDA.",
          src="NYT via Reuters", tag="CLAIM", scene="hack", color=INDIGO),
     dict(badge="AI CATASTROPHE?", place="DOHA, QATAR", field="TECH",
-         headline="MI6 chief warns of AI catastrophe",
+         headline="Spy chief warns of AI catastrophe",
          deck="Metreweli urges hotlines with China. Doha Forum.",
          src="Reuters, Guardian", tag="CONFIRMED", scene="doha", color=TEAL),
     dict(badge="1,146,474 VOTERS", place="BANJUL, GAMBIA", field="AFRICA",
@@ -597,7 +597,7 @@ MEDIUMS = [
 ALSO = [
     (16, "NVIDIA MISSES SEC FILING", "TechCrunch"),
     (17, "SWIMMING: FOUR WORLD RECORDS", "Reuters"),
-    (18, "HADJAR'S MAIDEN F1 POLE - 1:23.956", "Formula1.com"),
+    (18, "HADJAR'S MAIDEN FORMULA 1 POLE", "Formula1.com"),
     (19, "EBOLA CROSSES 12,500 CASES", "Africa CDC"),
     (20, "TRUMP PARDONS BILLIE HOLIDAY", "Le Monde"),
     (21, "IRAN: WE TARGET US BASES - FM Araghchi", "Al Jazeera"),
@@ -606,7 +606,7 @@ ALSO = [
     (24, "NYC SUBWAY ATTACK: CHEF DIES", "AP"),
     (25, "MACHADO CONVOY ATTACKED", "G1"),
     (26, "MERCOSUR SPLITS OVER SOLO DEALS", "Reuters"),
-    (27, "AI MONEY: COGNITION $3B AT $78B", "Reported"),
+    (27, "AI MONEY: COGNITION VALUED AT $78B", "Reported"),
     (28, "SOUTH SUDAN VOTER ROLLS CLOSE - 2,862,400", "NEC"),
     (29, "GAZA MENINGITIS WARNING - 4x last year's count", "WHO"),
 ]
@@ -694,10 +694,13 @@ def point_in_poly(x, y, poly):
 
 # ---------------------------------------------------------------- layout
 def pill(d, x, y, tag):
-    f = font("sans", 9, True)
+    # v4: 10px bold in a 15px pill (was 9px/14px) - the 9px CONFIRMED pill
+    # was misread as "CONFI RWED" at 300px. Geometry: hero pill bottom
+    # y+226 vs WHY at y+228; medium pill bottom y+143 vs card edge y+144.
+    f = font("sans", 10, True)
     tw = f.getlength(tag)
     w = int(tw) + 12
-    d.rounded_rectangle([x, y, x + w, y + 14], radius=7, fill=TAG_FILL[tag])
+    d.rounded_rectangle([x, y, x + w, y + 15], radius=7, fill=TAG_FILL[tag])
     d.text((x + 6, y + 2), tag, font=f, fill=WHITE)
     return w
 
@@ -815,9 +818,11 @@ def medium_card(img, d, m, x, y, n):
     pw = pf.getlength(m["place"])
     d.text((x + 5 + pw, y + 46), "  ·  " + m["field"],
            font=font("sans", 9), fill=MUTED)
-    # headline, 2 lines max, v2: 17px first (was 15) - all 12 fit 2 lines
+    # headline, 2 lines max, v4: 19px first (was 17) - 11 of 12 fit 2 lines
+    # at 19, "Ukraine: 12 killed, dam targeted" at 18; none below 18.
+    # Geometry verified: 19px leading 22 -> line 2 ends ~y+100, deck at y+102.
     hl = None
-    for s in (17, 16, 15, 14, 13):
+    for s in (19, 18, 17, 16, 15, 14, 13):
         f = font("serif", s, True)
         hl = wrap(m["headline"], f, w - 10)
         if len(hl) <= 2:
@@ -924,7 +929,7 @@ def date_check(img, d):
     f = font("sans", 10)
     lines = [
         "VERIFIED 5 DEC: Reko Diq siege ended Sat night · Hasan executed "
-        "Sat 1:14 p.m. CT · Gambia voted Sat · Tianwen-2 sampled asteroid "
+        "Sat 1:14 PM CT · Gambia voted Sat · Tianwen-2 sampled asteroid "
         "Sat 11:59 Beijing · Ukraine strikes Sat.",
         "KEY TIMES (UTC): 03:59 Tianwen-2 · 04:56 Desh Viraat hit · 13:09 "
         "Bitcoin low $40,833 · 19:14 Hasan executed · 21:00 Gambia results "
