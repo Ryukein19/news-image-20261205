@@ -249,8 +249,10 @@ PINS = [
     (13, 9.93, 8.89, False),
 ]
 # small nudges so clustered pins stay readable (map is stylised)
-PIN_NUDGE = {1: (-18, -12), 4: (10, -18), 7: (16, 14), 8: (-7, -7),
-             9: (9, 10), 11: (-20, 8)}
+# 6 nudged away from 1 (were 17px apart, circles overlap); 3 nudged
+# away from 2 (were 22.6px apart, outlines nearly touching)
+PIN_NUDGE = {1: (-18, -12), 3: (6, 4), 4: (10, -18), 6: (-10, -8),
+             7: (16, 14), 8: (-7, -7), 9: (9, 10), 11: (-20, 8)}
 
 DATE_ITEMS = [
     "Fujian fire 4 Dec", "US F-16 crash 4 Dec", "Nigeria raids 3\u20134 Dec",
@@ -437,12 +439,13 @@ def hero_scene(d, x, y, w, h, kind):
                    (x + 40, y + 22)], fill=(120, 110, 84))
         for wx in range(x + 44, x + 244, 26):
             d.rectangle([wx, y + 44, wx + 12, y + 58], fill=(70, 74, 80))
-        # flag stripes at the right edge
+        # flag stripes at the right edge, clear of the data badge above
+        # (badge covers scene y+8..y+32; flag starts at y+48)
         fx = x + w - 34
         for i, col in enumerate(((176, 34, 25), WHITE, (176, 34, 25), WHITE,
                                  (176, 34, 25))):
-            d.rectangle([fx, y + 14 + i * 6, fx + 26, y + 20 + i * 6], fill=col)
-        d.rectangle([fx, y + 14, fx + 12, y + 26], fill=NAVY)
+            d.rectangle([fx, y + 48 + i * 6, fx + 26, y + 54 + i * 6], fill=col)
+        d.rectangle([fx, y + 48, fx + 12, y + 60], fill=NAVY)
         f = sans(16)
         d.text((x + w / 2, y + h - 12), "FORT HOOD \u00b7 TEXAS", font=f,
                fill=(40, 40, 36), anchor="mm", stroke_width=1,
@@ -623,7 +626,8 @@ def draw_heroes(d, img):
             d.text((x + 12, dy + i * 18 + 9), ln, font=df, fill=(64, 64, 60),
                    anchor="lm")
         # why-it-matters band, one line: shrink until lead + reason fit
-        wy = dy + len(dlines) * 18 + 5
+        # (+2 gap: band must end clear of the CONFIRMED pill at y0+hgt-23)
+        wy = dy + len(dlines) * 18 + 2
         d.rectangle([x + 1, wy, x + cw - 1, wy + 22], fill=PALE)
         d.rectangle([x + 1, wy, x + 5, wy + 22], fill=RED)
         wsize = 15
@@ -658,7 +662,8 @@ def draw_mediums(d, img):
             sx, sy, sw, sh = x + 1, y0 + 1, cw - 2, 40
             img.paste(_scene_img(sw, sh, m["num"], False), (sx, sy))
             num_badge(d, x + 18, y0 + 16, m["num"], NAVY, r=14, size=14)
-            data_badge(d, x + cw - 7, y0 + 6, m["badge"], size=12)
+            # badge at y0+3 (ends y0+24) so it clears the pill at y0+25
+            data_badge(d, x + cw - 7, y0 + 3, m["badge"], size=12)
             pw = pill_w(d, m["pill"], size=12)
             pill(d, x + cw - 7 - pw, y0 + 41 - 16, m["pill"], m["pfill"],
                  size=12)
