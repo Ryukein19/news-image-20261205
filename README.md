@@ -1,7 +1,7 @@
 # Sum up 5 December's world news in one image
 
-One-page newspaper front page for Saturday 5 December 2026: **39 stories**
-(3 large heroes + 12 mediums + 24 ALSO), 10 regions, every story dated and
+One-page newspaper front page for Saturday 5 December 2026: **29 stories**
+(3 large heroes + 12 mediums + 14 ALSO), 10 regions, every story dated and
 sourced on the page.
 
 ## What's on the page
@@ -22,7 +22,7 @@ sourced on the page.
   raids, India rate hike. Each with a drawn mini scene, badge, headline,
   deck, source and tag.
 - **Where it happened** — dotted world map with 14 numbered pins, plus the
-  ALSO list of 24 more stories, one line each with a source.
+  ALSO list of 14 more stories, one line each with a source.
 - **Date check** — self-audit box: which stories count for 5 Dec, key UTC
   times, Friday events carried over for Saturday reporting, and 24 excluded
   stories with their true dates.

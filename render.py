@@ -512,7 +512,7 @@ SCENES = {
 # heroes: badge, place, field, headline, deck, dateline, tag, why, scene, colour
 HEROES = [
     dict(badge="8 HOSTAGES DEAD", place="REKO DIQ, PAKISTAN", field="SOUTH ASIA",
-         headline="Siege ends at the giant Reko Diq copper project",
+         headline="Siege ends at Reko Diq copper project",
          deck="Baloch gunmen seized Barrick's camp; 8 hostages killed, "
               "all 7 gunmen dead, 1,000+ evacuated.",
          date="Sat 5 Dec", src="CNN, Al Jazeera, Dainik Jagran", tag="CONFIRMED",
@@ -520,7 +520,7 @@ HEROES = [
              "supply and security shock in one.",
          scene="siege", color=CRIMSON),
     dict(badge="WEAPON FROM ORBIT", place="WASHINGTON, USA", field="SPACE",
-         headline="Admiral says China fired weapon from satellite",
+         headline="Admiral: China fired weapon from satellite",
          deck="Paparo tells the Reagan Forum a Chinese satellite shot at a "
               "missile in late October - a first.",
          date="Sat 5 Dec", src="Reuters, AP", tag="CONFIRMED",
@@ -590,31 +590,25 @@ MEDIUMS = [
 ]
 
 # ALSO: one line each, source on every line. (num, text, source)
+# v2: 14 items (was 24) at 10px so every line reads at 300px; the
+# weakest items are cut, the strongest/most diverse kept, renumbered
+# 16-29 (strip refs 17/18/19 unchanged). Texts trimmed to fit one
+# 306px column at 10px; every story + source kept, no new stories.
 ALSO = [
-    (16, "NVIDIA MISSES SEC FILING - 10-Q late; board probes Huang", "TechCrunch"),
-    (17, "SWIMMING: FOUR WORLD RECORDS - Marchand 400m IM 3:52.23", "Reuters"),
-    (18, "HADJAR'S MAIDEN F1 POLE - 1:23.956 at Abu Dhabi", "Formula1.com"),
-    (19, "EBOLA CROSSES 12,500 CASES - 12,515 cases, 6,166 deaths", "Africa CDC"),
-    (20, "TRUMP PARDONS BILLIE HOLIDAY - 1947 drug conviction", "Le Monde"),
+    (16, "NVIDIA MISSES SEC FILING", "TechCrunch"),
+    (17, "SWIMMING: FOUR WORLD RECORDS", "Reuters"),
+    (18, "HADJAR'S MAIDEN F1 POLE - 1:23.956", "Formula1.com"),
+    (19, "EBOLA CROSSES 12,500 CASES", "Africa CDC"),
+    (20, "TRUMP PARDONS BILLIE HOLIDAY", "Le Monde"),
     (21, "IRAN: WE TARGET US BASES - FM Araghchi", "Al Jazeera"),
-    (22, "HOUTHI MISSILE HITS SAUDI PIER", "Reported"),
-    (23, "HEZBOLLAH PROTESTS CONTINUE - Lebanon explosives case", "Reported"),
-    (24, "FRANCE HALVES RUSSIAN VISAS - tourist visas cut", "Reported"),
-    (25, "EU URGES RUSSIA TO SET TALKS DATE - envoys summoned", "Reported"),
-    (26, "ESTONIA SHUTS 3 BORDER CROSSINGS - sabotage attempt", "France 24"),
-    (27, "CELINE DION: TWO LONDON SHOWS - BST Hyde Park, Jul 2027", "BBC"),
-    (28, "NYC SUBWAY ATTACK: CHEF DIES - 12-year-old among charged", "AP"),
-    (29, "TIGER WOODS SHOOTS 75 - Hero World Challenge comeback", "Reported"),
-    (30, "INTER 4-4 FROSINONE - from 3-0 down, Serie A", "Reported"),
-    (31, "MAN UTD KICK-OFF DELAYED 95 MIN - fan blockade", "Reported"),
-    (32, "MACHADO CONVOY ATTACKED - stones, bottles; no injuries", "G1"),
-    (33, "MERCOSUR SPLITS OVER SOLO DEALS - Lula: red line", "Reuters"),
-    (34, "FRANCE DEPORTS ANDREAS MALM - climate academic", "Reported"),
-    (35, "PRINCETON RESEARCHER FREED - from ICE detention", "SCMP"),
-    (36, "US EXCHANGES GO 23-HOUR - Nasdaq among five", "Reported"),
-    (37, "AI MONEY: COGNITION $3B AT $78B, QWEN4: 1M TOKENS", "Reported"),
-    (38, "SOUTH SUDAN VOTER ROLLS CLOSE - 2,862,400 registered", "NEC"),
-    (39, "GAZA MENINGITIS WARNING - WHO: 4x last year's count", "WHO"),
+    (22, "ESTONIA SHUTS 3 BORDER CROSSINGS", "France 24"),
+    (23, "CELINE DION: TWO LONDON SHOWS", "BBC"),
+    (24, "NYC SUBWAY ATTACK: CHEF DIES", "AP"),
+    (25, "MACHADO CONVOY ATTACKED", "G1"),
+    (26, "MERCOSUR SPLITS OVER SOLO DEALS", "Reuters"),
+    (27, "AI MONEY: COGNITION $3B AT $78B", "Reported"),
+    (28, "SOUTH SUDAN VOTER ROLLS CLOSE - 2,862,400", "NEC"),
+    (29, "GAZA MENINGITIS WARNING - 4x last year's count", "WHO"),
 ]
 
 # numbers strip: (figure, label, story-number superscript, colour)
@@ -726,7 +720,9 @@ def badge(d, x1, y, text, size=11):
 
 
 def fit_headline(text, maxw, size=30):
-    for s in (30, 28, 27, 26, 24):
+    # v2: try 32 first (reworded H1/H2 fit 2 lines at 30; 32 is the
+    # stretch goal if a shorter headline ever lands here)
+    for s in (32, 30, 28, 26, 24):
         f = font("serif", s, True)
         if len(wrap(text, f, maxw)) <= 2:
             return f, wrap(text, f, maxw)
@@ -746,7 +742,7 @@ def masthead(img, d):
            "FROM ORBIT  ·  FIRST US MILITARY EXECUTION IN 65 YEARS",
            font=font("sans", 13, True), fill=RED_LT)
     rb = font("sans", 12, True)
-    for i, t in enumerate(("39 STORIES · 10 REGIONS", "ALL DATED 5 DEC",
+    for i, t in enumerate(("29 STORIES · 10 REGIONS", "ALL DATED 5 DEC",
                           "TIMES UTC")):
         d.text((1008 - rb.getlength(t), 14 + i * 20), t, font=rb,
                fill=GOLD if i == 0 else WHITE)
@@ -772,25 +768,26 @@ def hero_card(img, d, h, x, n):
     y, w, hh = 184, 328, 256
     d.rectangle([x, y, x + w, y + hh], outline=LINE, width=1, fill=PAPER)
     # scene clipped to its own tile so art can never bleed into text
-    tile = Image.new("RGBA", (w, 96), (0, 0, 0, 0))
+    # v2: scene 88 (was 96) to buy 8px for bigger headline + deck text
+    tile = Image.new("RGBA", (w, 88), (0, 0, 0, 0))
     td = ImageDraw.Draw(tile)
-    SCENES[h["scene"]](tile, td, (0, 0, w, 96))
+    SCENES[h["scene"]](tile, td, (0, 0, w, 88))
     img.alpha_composite(tile, (x, y))
-    d.rectangle([x, y + 96, x + w, y + 98], fill=RED)
+    d.rectangle([x, y + 88, x + w, y + 90], fill=RED)
     badge(d, x + w - 4, y + 6, h["badge"], 11)
     num_chip(d, x + 16, y + 16, n)
     # place . field
     pf = font("sans", 10, True)
-    d.text((x + 6, y + 102), h["place"], font=pf, fill=h["color"])
+    d.text((x + 6, y + 94), h["place"], font=pf, fill=h["color"])
     pw = pf.getlength(h["place"])
-    d.text((x + 6 + pw, y + 102), "  ·  " + h["field"],
+    d.text((x + 6 + pw, y + 94), "  ·  " + h["field"],
            font=font("sans", 10), fill=MUTED)
     # headline, auto-fit to 2 lines
     hf, lines = fit_headline(h["headline"], w - 12)
-    draw_lines(d, lines, x + 6, y + 116, hf, h["color"], 31)
-    # deck, 2 lines
-    dl = wrap(h["deck"], font("sans", 11, False), w - 12)
-    draw_lines(d, dl, x + 6, y + 182, font("sans", 11, False), INK, 14,
+    draw_lines(d, lines, x + 6, y + 108, hf, h["color"], 34)
+    # deck, 2 lines, v2: 12px (was 11) so "Reagan Forum" reads at 300px
+    dl = wrap(h["deck"], font("sans", 12, False), w - 12)
+    draw_lines(d, dl, x + 6, y + 180, font("sans", 12, False), INK, 15,
                max_lines=2)
     # dateline + pill
     d.text((x + 6, y + 213), h["date"] + "  ·  " + h["src"],
@@ -806,25 +803,26 @@ def hero_card(img, d, h, x, n):
 def medium_card(img, d, m, x, y, n):
     w, hh = 163, 132
     d.rectangle([x, y, x + w, y + hh], outline=LINE, width=1, fill=PAPER)
-    tile = Image.new("RGBA", (w, 44), (0, 0, 0, 0))
+    # v2: scene 42 (was 44) to buy 2px for a 17px headline
+    tile = Image.new("RGBA", (w, 42), (0, 0, 0, 0))
     td = ImageDraw.Draw(tile)
-    SCENES[m["scene"]](tile, td, (0, 0, w, 44))
+    SCENES[m["scene"]](tile, td, (0, 0, w, 42))
     img.alpha_composite(tile, (x, y))
     badge(d, x + w - 3, y + 4, m["badge"], 9)
     num_chip(d, x + 11, y + 11, n, r=8)
     pf = font("sans", 9, True)
-    d.text((x + 5, y + 48), m["place"], font=pf, fill=m["color"])
+    d.text((x + 5, y + 46), m["place"], font=pf, fill=m["color"])
     pw = pf.getlength(m["place"])
-    d.text((x + 5 + pw, y + 48), "  ·  " + m["field"],
+    d.text((x + 5 + pw, y + 46), "  ·  " + m["field"],
            font=font("sans", 9), fill=MUTED)
-    # headline, 2 lines max, shrink if needed
+    # headline, 2 lines max, v2: 17px first (was 15) - all 12 fit 2 lines
     hl = None
-    for s in (15, 14, 13):
+    for s in (17, 16, 15, 14, 13):
         f = font("serif", s, True)
         hl = wrap(m["headline"], f, w - 10)
         if len(hl) <= 2:
             break
-    draw_lines(d, hl, x + 5, y + 61, f, m["color"], s + 3, max_lines=2)
+    draw_lines(d, hl, x + 5, y + 59, f, m["color"], s + 3, max_lines=2)
     # deck, 2 lines; shrink only if the wording needs it (Bolton deck is
     # 3 lines at 11px, which would truncate mid-phrase - at 9px it fits)
     dfnt = font("sans", 11, False)
@@ -834,12 +832,12 @@ def medium_card(img, d, m, x, y, n):
             break
         dfnt = font("sans", s, False)
         dl = wrap(m["deck"], dfnt, w - 10)
-    draw_lines(d, dl, x + 5, y + 95, dfnt, INK, 12,
+    draw_lines(d, dl, x + 5, y + 97, dfnt, INK, 12,
                max_lines=2)
     # source + pill
-    d.text((x + 5, y + 121), m["src"], font=font("sans", 9), fill=MUTED)
+    d.text((x + 5, y + 122), m["src"], font=font("sans", 9), fill=MUTED)
     pw2 = pill(d, 0, 0, m["tag"])
-    pill(d, x + w - 4 - pw2, y + 119, m["tag"])
+    pill(d, x + w - 4 - pw2, y + 120, m["tag"])
 
 
 def map_and_also(img, d):
@@ -891,17 +889,18 @@ def map_and_also(img, d):
            "·  13 Mumbai  ·  14 Fujian",
            font=lf, fill=INK)
     # ---- ALSO
-    d.text((388, 722), "ALSO - 24 MORE STORIES",
+    d.text((388, 722), "ALSO - 14 MORE STORIES",
            font=font("sans", 11, True), fill=RED)
     d.line([(388, 734), (1016, 734)], fill=LINE, width=1)
-    af = font("sans", 8)
-    afb = font("sans", 8, True)
+    # v2: 10px (was 8), 2 cols x 7 rows, 16px pitch (was 12 x 10)
+    af = font("sans", 10)
+    afb = font("sans", 10, True)
     cols = [(388, 306), (710, 306)]
     for idx, (num, text, src) in enumerate(ALSO):
-        col = idx // 12
-        row = idx % 12
+        col = idx // 7
+        row = idx % 7
         cx, cw = cols[col]
-        yy = 740 + row * 10
+        yy = 740 + row * 16
         line = "%d  %s  ·  %s" % (num, text, src)
         if af.getlength(line) > cw:
             print("ALSO OVERFLOW:", line, af.getlength(line), cw)
@@ -957,15 +956,13 @@ def date_check(img, d):
 def footer(img, d):
     d.line([(8, 972), (1016, 972)], fill=LINE, width=1)
     d.text((8, 980),
-           "HOW SURE:  OFFICIAL an authority's own word  ·  CONFIRMED two "
-           "or more outlets  ·  REPORTED one outlet  ·  CLAIM one side, "
-           "unverified",
-           font=font("sans", 11, True), fill=INK)
+           "HOW SURE:  OFFICIAL authority's word  ·  CONFIRMED 2+ outlets  "
+           "·  REPORTED 1 outlet  ·  CLAIM one side, unverified",
+           font=font("sans", 12, True), fill=INK)
     d.text((8, 1000),
-           "Pictures are drawings, not photos.  ·  39 stories: 3 heroes + "
-           "12 mediums + 24 ALSO  ·  10 regions  ·  All times UTC unless "
-           "stated.",
-           font=font("sans", 11), fill=MUTED)
+           "Pictures are drawings, not photos.  ·  29 stories: 3 heroes + "
+           "12 mediums + 14 ALSO  ·  10 regions  ·  All times UTC.",
+           font=font("sans", 12), fill=MUTED)
 
 
 def render():
