@@ -169,7 +169,7 @@ MEDIUMS = [
          kicker="Middle East \u00b7 War",
          headline="F-16 down: was it friendly fire?",
          deck=("Friday crash off Oman; pilot rescued by drone boat. "
-               "US probes if a US jet hit it.")),
+               "US probes a US-jet hit.")),
     dict(num=5, badge="LOW $40,833", pill="CONFIRMED", pfill=GREEN,
          kicker="Markets \u00b7 Crypto",
          headline="Bitcoin crashes to $40,833",
@@ -177,11 +177,11 @@ MEDIUMS = [
     dict(num=6, badge="12 KILLED", pill="CONFIRMED", pfill=GREEN,
          kicker="Ukraine \u00b7 War",
          headline="Russian strikes kill at least 12 across Ukraine",
-         deck="Missiles hit Kyiv; the Kaniv dam on the Dnipro is shut to traffic."),
+         deck="Missiles hit Kyiv; Kaniv dam on the Dnipro shut to traffic."),
     dict(num=7, badge="TANKERS HIT", pill="CONFIRMED", pfill=GREEN,
          kicker="UAE \u00b7 Gulf",
          headline="Tankers hit off Fujairah",
-         deck="Three struck in 24 hours; a fourth incident logged Saturday."),
+         deck="Three struck in 24 hours; a fourth logged Saturday."),
     dict(num=8, badge="FIRST SAMPLES", pill="OFFICIAL", pfill=BLUE,
          kicker="China \u00b7 Space",
          headline="Tianwen-2 collects asteroid samples",
@@ -189,23 +189,23 @@ MEDIUMS = [
     dict(num=9, badge="26 DEAD", pill="CONFIRMED", pfill=GREEN,
          kicker="China \u00b7 Disaster",
          headline="Fujian tunnel fire kills 26",
-         deck="Friday-night truck fire spread; most died from smoke."),
+         deck="Friday-night truck fire; most died from smoke."),
     dict(num=10, badge="AI HACK", pill="CLAIM", pfill=PURPLE,
          kicker="United States \u00b7 Tech",
          headline="US officials link China to AI hack",
-         deck="Artex tool used in CIA, FBI and USDA breaches, officials say."),
+         deck="Artex tool used in CIA, FBI, USDA breaches, officials say."),
     dict(num=11, badge="AI WARNING", pill="CONFIRMED", pfill=GREEN,
          kicker="Doha \u00b7 Tech",
          headline="Spy chief warns of AI catastrophe",
-         deck="MI6 chief calls for crisis hotlines with China."),
+         deck="MI6 chief wants crisis hotlines with China."),
     dict(num=12, badge="MARBLE VOTE", pill="CONFIRMED", pfill=GREEN,
          kicker="The Gambia \u00b7 Vote",
          headline="Gambia votes with marbles",
-         deck="Barrow seeks a third term vs six rivals. 1.15M voters."),
+         deck="Barrow seeks third term vs six rivals. 1.15M voters."),
     dict(num=13, badge="50+ DEAD", pill="CONFIRMED", pfill=GREEN,
          kicker="Nigeria \u00b7 Attack",
          headline="Nigeria raids: 50+ dead",
-         deck="Raids on five Plateau villages; toll reported Saturday."),
+         deck="Raids on five Plateau villages; toll reported Sat."),
 ]
 
 ALSO_LEFT = [
@@ -670,17 +670,17 @@ def draw_mediums(d, img):
             _, hlines, hsize = fit_text(d, m["headline"], SERIF, 19, cw - 16,
                                         2, floor=14)
             hf = serif(hsize)
-            lh = hsize + 3
+            lh = hsize + 2
             hy = y0 + 62
             for i, ln in enumerate(hlines):
                 d.text((x + 8, hy + i * lh + lh / 2), ln, font=hf, fill=INK,
                        anchor="lm")
             # deck, fit to 2 lines (long decks shrink; never overflows)
-            _, dlines, dsize = fit_text(d, m["deck"], SANS, 12, cw - 16, 2,
+            _, dlines, dsize = fit_text(d, m["deck"], SANS, 11, cw - 16, 2,
                                         floor=8)
             df = sans(dsize)
-            dlh = dsize + 2
-            dy = hy + len(hlines) * lh + 2
+            dlh = dsize + 1
+            dy = hy + len(hlines) * lh + 1
             for i, ln in enumerate(dlines):
                 d.text((x + 8, dy + i * dlh + dlh / 2), ln, font=df,
                        fill=(64, 64, 60), anchor="lm")
@@ -816,7 +816,7 @@ def draw_also(d):
                 break
             size -= 1
         f = sans(size)
-        lh = 11.8
+        lh = 11.2
         for i, (num, place, head, src) in enumerate(items):
             cy = top + i * lh + lh / 2
             x = cx
